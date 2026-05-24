@@ -1,144 +1,148 @@
 # Workflow
 
-## 1. Confirm Task Frame
+## 1. Establish the Writing Frame
 
-Identify these items before writing:
+Before drafting, identify:
 
-- Target document type: requirements, detailed design, user manual, test report, implementation plan, acceptance report, summary, meeting material, official letter, PPT script, or other formal material.
-- Audience: project owner, acceptance reviewer, customer, internal management, user, developer, tester, or operations team.
-- Output format: Markdown, Word `.docx`, PowerPoint `.pptx`, HTML, table, or plain text.
-- Language: default to the user's source language. For Chinese project materials, use formal simplified Chinese.
-- Template authority: user-provided template, existing delivered document, required heading list, previous accepted draft, or rough outline.
-- Revision mode: create new material, rewrite draft, merge references, shorten, expand, formalize, align format, or address feedback.
+- Document type: report, summary, plan, requirements summary, implementation description, acceptance material, meeting material, administrative document, operation plan, product document, analysis material, manual, policy, notice, or other formal writing.
+- Purpose: inform, report, apply for approval, support acceptance, guide operation, summarize work, analyze a business issue, explain implementation, standardize management, or record decisions.
+- Audience: leadership, client, project owner, reviewer, cross-functional team, operations staff, users, vendors, auditors, internal departments, or public readers.
+- Use scenario: meeting presentation, formal submission, archive, internal circulation, customer delivery, management review, training, handover, or public release.
+- Required output: Markdown, Word, PPT outline, complete PPT content, HTML page, table, email, memo, or plain text.
+- Required template: existing document, fixed outline, sample wording, corporate style, official format, or user-provided structure.
+- Revision objective: create, rewrite, formalize, condense, expand, reorganize, align style, remove unsupported content, or apply feedback.
 
-If any item is absent but can be inferred safely, proceed with the conservative assumption and mention the assumption outside the final deliverable if needed.
+If the user has not supplied one of these items, infer conservatively when safe. Ask only when the missing item changes the document's meaning, responsibility, conclusion, or risk.
 
-## 2. Inventory Input Materials
+## 2. Inventory the Materials
 
-Create a private source map before drafting:
+Create a private source map:
 
-- Templates and required formats.
-- Reference documents.
-- Screenshots, recordings, system pages, tables, and delivered artifacts.
-- Rough notes, meeting feedback, comments, and correction requests.
-- Known constraints: scope exclusions, wording preferences, terms, naming rules, date/version rules, and forbidden phrases.
+- Reference documents and prior drafts.
+- Templates, examples, required formats, and style samples.
+- User instructions, correction feedback, and forbidden wording.
+- Business background, project scope, roles, timelines, decisions, data, and current status.
+- Screenshots, tables, diagrams, meeting notes, issue lists, test records, or system outputs.
+- Known exclusions and uncertainty.
 
-Do not place the source map into the final deliverable unless the user asks for a traceability table.
+Do not place this source map in the final deliverable unless the user requests a traceability table or comparison note.
 
-## 3. Rank Source Authority
+## 3. Separate Facts, Inferences, and Writing
 
-Use the highest-authority source when inputs conflict.
+Classify every useful item:
 
-General authority order:
+- **Source facts**: directly stated in authoritative materials or by the user.
+- **Derived summaries**: safe consolidation across multiple source facts.
+- **Writing choices**: wording, structure, transitions, and level of detail.
+- **Open questions**: missing or conflicting details that should not be invented.
+
+Use polished wording to express facts, but never let polished wording create new facts.
+
+## 4. Rank Source Authority
+
+When materials conflict, use this order:
 
 1. User's latest direct instruction.
-2. Required template or official format.
-3. Confirmed final accepted draft or revision feedback.
-4. Current system screenshot, recording, delivered artifact, or executed result.
-5. Entrance/function list, acceptance checklist, test case list, or signed-off scope table.
-6. Requirements/use-case documents.
-7. Rough notes, historical drafts, assumptions, or background material.
+2. Required template, official format, or explicit customer requirement.
+3. Latest approved draft or accepted correction.
+4. Current confirmed evidence, such as screenshots, signed-off tables, final data, or delivered artifacts.
+5. Formal reference documents, requirements, contracts, meeting minutes, or test records.
+6. Rough notes, historical drafts, examples, and inferred background.
 
-For Shipping Exchange Mini Program-style writing:
+If the user says to ignore a source field, remark, or earlier assumption, do not use it for scope decisions.
 
-1. Current mini program screenshots and confirmed delivered pages determine what can be written as implemented user-facing function.
-2. Entrance tables and function lists determine module coverage and section mapping.
-3. Requirement use cases supply business logic and wording, but backend-only operations must be converted to user-visible states, results, or constraints.
-4. Follow the user's latest rule for remarks columns. If the user says to ignore an Excel "备注" column, do not use that column to delete scope, and do not quote it in the deliverable.
-5. Items marked "未实现", "开发中", "待明确", or similar must not be written as completed current-state functions unless the user has explicitly instructed that those remarks should be ignored for scope or later evidence confirms completion.
+## 5. Choose the Document Logic
 
-## 4. Build the Outline
+Map the material to the appropriate logic:
 
-Start from the required structure. If no structure is provided, use the closest template in `templates.md`.
+- **Report logic**: background -> work completed -> evidence/results -> problems/risks -> next steps.
+- **Plan logic**: objective -> scope -> tasks -> organization -> schedule -> safeguards -> risks -> expected output.
+- **Summary logic**: timeframe/context -> key work -> outcomes -> issues -> follow-up.
+- **Requirement/product logic**: users/scenarios -> scope -> functions -> rules -> data/status -> constraints.
+- **Implementation logic**: background -> overall approach -> module/process -> technical or operational measures -> quality/risk control.
+- **Acceptance/delivery logic**: project overview -> delivered scope -> materials/results -> testing/verification -> issues/rectification -> conclusion or application.
+- **Administrative/institutional logic**: purpose -> scope -> definitions/responsibilities -> process/rules -> supervision -> effective date or appendix.
 
-For each section, map:
+Do not force one document type's logic onto another. For example, a requirement summary should not read like an operation manual, and a work report should not read like promotional copy.
 
-- Section purpose.
-- Source facts to use.
-- Facts to exclude.
-- Required tone and paragraph pattern.
-- Tables, screenshots, figures, or attachments required.
-- Open assumptions or missing materials.
+## 6. Build the Outline
 
-Do not start long-form drafting until the outline is internally consistent.
+When a template is provided:
 
-## 5. Transform Rough Material Into Formal Content
+- Preserve its section order unless the user asks to change it.
+- Match heading level depth, numbering style, paragraph density, and table usage.
+- Replace template content with the user's business content.
+- Do not keep irrelevant business examples from the template.
 
-Apply these transformations:
+When no template is provided:
 
-- Convert scattered notes into coherent section paragraphs.
-- Convert issue/feedback wording into neutral delivery language.
-- Convert backend or implementation details into user-visible behavior when the document is user-facing.
-- Convert screenshots into confirmed page elements, page entry points, operation steps, and operation results.
-- Convert use cases into function positioning, applicable roles, preconditions, inputs, outputs, business rules, exception handling, and status feedback.
-- Convert revision feedback into explicit constraints instead of mentioning the feedback.
+- Use [templates.md](templates.md) to select a starting outline.
+- Keep the outline balanced: enough detail to cover the work, not so fragmented that it becomes hard to read.
+- Group scattered points under meaningful sections rather than listing them in source order.
 
-Example transformations:
+## 7. Draft the Document
 
-- Rough note: "报名没实现 / 我的交易待开发"
-  Formal handling: exclude from completed user manual, or write only as planned scope if the target document explicitly includes future scope.
-- Rough note: "后台审核员审批"
-  User-facing handling: "提交后，系统更新为待审核状态；审核结果可在详情页或个人记录中查看。"
-- Rough note: "截图首页有 8 个入口"
-  Formal handling: "首页提供交易大厅、竞价大厅、信息大厅、公告大厅、服务大厅、资讯中心、会员管理和用户中心等快捷入口。"
+Draft section by section:
 
-## 6. Draft by Document Type
+- Start each major section with purpose or positioning.
+- Use confirmed facts first, then derived summaries.
+- Use formal, neutral verbs matched to the document type.
+- Turn rough notes into complete paragraphs.
+- Merge duplicate points.
+- Keep terminology, names, dates, and status labels consistent.
+- Put detailed evidence in tables only when a table improves readability.
 
-Use the relevant template:
+Avoid writing source-process phrases such as "based on the materials", "from the screenshot", "according to the draft", or "the user asked".
 
-- Requirements document: focus on business needs, function scope, role permissions, inputs/outputs, rules, exceptions, nonfunctional needs.
-- Detailed design document: focus on architecture, page structure, entry relationships, interaction logic, function flow, data/API behavior, technical constraints.
-- User manual: focus on users, entry points, operation prerequisites, steps, results, notes, and screenshots. Avoid unconfirmed functions.
-- Test report: focus on purpose, background, environment, methods, execution, coverage, quality results, defects, risks, and conclusion.
-- Implementation plan: focus on goals, organization, schedule, quality management, testing, trial operation, training, acceptance, risk control.
-- Report/summary: focus on objective, completed work, progress, issues, risks, next steps, and decisions required.
+## 8. Handle Missing or Ambiguous Information
 
-## 7. Revise Against Feedback
+If information is missing:
 
-When the user provides corrections:
+- Do not invent it.
+- Write a neutral, fact-safe sentence if possible.
+- Leave a placeholder only if the user explicitly wants a template with placeholders.
+- Mention missing items outside the deliverable when needed.
 
-1. Extract each correction into a rule.
-2. Apply the rule globally where applicable, not only to the named sentence.
-3. Re-check adjacent sections for the same error.
-4. Preserve accepted wording patterns unless the feedback asks to change them.
-5. Do not write a meta explanation inside the deliverable. Provide revision notes separately only if requested.
+If information conflicts:
 
-## 8. Format and Artifact Handling
+- Follow source authority.
+- If the conflict affects the conclusion, ask the user.
+- If a safe draft can proceed, write only the non-conflicting parts.
 
-For Markdown:
+If a conclusion is not supported:
 
-- Use clean heading hierarchy and formal section numbering when required.
-- Keep tables readable and avoid over-wide columns.
-- Remove all placeholders unless explicitly requested.
+- Downgrade the wording from conclusion to current status.
+- Use "已完成..." only when confirmed.
+- Use "计划...", "拟...", or "后续..." only when the task asks for planning or future work.
 
-For Word:
+## 9. Revise Based on Feedback
 
-- Preserve template cover, revision history, table of contents, heading levels, fonts, paragraph spacing, tables, captions, and page flow.
-- If editing `.docx`, use structured document tooling where available instead of manual archive edits unless necessary.
-- Ensure real Word heading styles are applied to heading paragraphs so the navigation pane can show the required levels; bold normal text is not enough.
-- Render or inspect the final document when possible. Check title pages, TOC, headings, tables, captions, screenshots, and page breaks.
+For every correction:
 
-For PPT:
+1. Identify the rule behind the correction.
+2. Search for similar issues across the whole document.
+3. Revise globally where applicable.
+4. Preserve already accepted structure and wording.
+5. Do not insert an explanation of the correction into the formal document.
 
-- Keep one clear message per slide.
-- Avoid text-heavy pages, tiny text, crowded tables, and style drift.
-- Use formal reporting language and balanced layout.
+Typical corrections become rules:
 
-For HTML prototype or visual material:
+- "This sounds too promotional" -> use objective reporting language.
+- "This wasn't in the source" -> remove unsupported content and check for other invented claims.
+- "Match this template" -> align headings, numbering, density, and paragraph style.
+- "Don't mention the reference" -> remove all source-trace wording.
+- "This section is too thin" -> extract more rules, scenarios, process, data, or constraints from sources.
 
-- Produce only the business page or material itself.
-- Do not add design notes, AI notes, reference explanations, or placeholder explanations.
-- Verify no text overflow, overlap, excessive blank area, inconsistent component style, or unrealistic content.
+## 10. Final QA
 
-## 9. Final QA
+Check:
 
-Before final response, verify:
-
-- The deliverable follows the requested format and structure.
-- All references are absorbed, not exposed.
-- The document reads like a formal project deliverable.
-- Scope is defensible and does not claim unconfirmed implementation.
+- Document type and purpose are clear.
+- Structure follows the user-provided template or a suitable formal logic.
+- No source-trace or AI-process language remains.
+- No unsupported facts, dates, people, metrics, conclusions, or achievements were added.
+- Tone matches the audience and use scenario.
 - Terminology is consistent.
-- Numbering and headings are coherent.
-- There are no placeholder labels such as "待补充", "此处", "占位", "根据材料", unless the user explicitly requested them.
-- For generated files, the file exists at the expected path and can be opened or validated.
+- Headings and numbering are coherent.
+- Tables, figures, and formatting are clean if producing a formatted artifact.
+- User's latest instructions override earlier assumptions.

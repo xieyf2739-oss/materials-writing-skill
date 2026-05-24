@@ -1,4 +1,4 @@
 interface:
   display_name: "Material Writing Skill"
-  short_description: "Write formal project and acceptance materials"
-  default_prompt: "Use $material-writing-skill to draft formal acceptance materials from reference documents, templates, and revision requirements."
+  short_description: "Draft formal work documents from references"
+  default_prompt: "Use $material-writing-skill to draft a formal work document from references, templates, writing requirements, and feedback."

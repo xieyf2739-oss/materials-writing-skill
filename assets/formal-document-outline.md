@@ -1,51 +1,55 @@
-# [项目名称][文档类型]
+# [Document Title]
 
-[编制单位]
+[Organization / Department]
 
-[日期/版本]
+[Date / Version]
 
-## 修订历史
+## Revision History
 
-| 日期 | 版本 | 修订说明 | 修订人 |
+| Date | Version | Description | Owner |
 |---|---|---|---|
-| [日期] | [版本] | [说明] | [姓名/单位] |
+| [Date] | [Version] | [Revision description] | [Owner] |
 
-## 一、概述
+## 1. Overview
 
-### 1.1 编写目的
+### 1.1 Purpose
 
-[正式说明本文档用途。]
+[State why this document is being prepared and how it will be used.]
 
-### 1.2 文档范围
+### 1.2 Scope
 
-[说明覆盖系统、模块、对象和不覆盖内容。]
+[State what is included and, when necessary, what is excluded.]
 
-### 1.3 适用对象
+### 1.3 Audience
 
-[说明阅读对象、使用对象或目标用户。]
+[State who will read, review, approve, execute, or archive this document.]
 
-### 1.4 编写原则
+### 1.4 Basis and Principles
 
-[说明范围边界、依据、组织原则。]
+[State key source basis, writing principles, or constraints without exposing drafting process unnecessarily.]
 
-## 二、项目背景
+## 2. Background
 
-[正式说明项目背景、建设必要性和业务目标。]
+[Summarize relevant business, project, operational, institutional, or management background.]
 
-## 三、主要内容
+## 3. Main Content
 
-### 3.1 [模块/主题一]
+### 3.1 [Topic / Module / Workstream]
 
-[正式正文。]
+[Formal content.]
 
-### 3.2 [模块/主题二]
+### 3.2 [Topic / Module / Workstream]
 
-[正式正文。]
+[Formal content.]
 
-## 四、保障措施或实施要求
+## 4. Implementation / Analysis / Requirements / Measures
 
-[按文档类型填写质量、进度、测试、运维、验收、风险等内容。]
+[Use the section title that fits the document type.]
 
-## 五、结论或后续安排
+## 5. Risks, Issues, or Follow-Up
 
-[形成正式结论、申请事项、后续计划或管理要求。]
+[Include only when relevant and supported by source materials.]
+
+## 6. Conclusion / Application / Next Steps
+
+[Use the appropriate closing section for the document type.]

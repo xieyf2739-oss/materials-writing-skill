@@ -2,48 +2,48 @@
 
 Use this skill for prompts like:
 
-1. "Use the attached reference documents and template to draft the preliminary acceptance materials for this project."
-2. "把这些需求用例整理成一份正式的需求说明书，格式参考我给的 Word 模板。"
-3. "根据截图和入口表写小程序用户操作手册，不要写未实现功能。"
-4. "把这份粗略项目说明改成正式的实施方案，语气要像验收材料。"
-5. "根据测试用例和缺陷统计生成测试报告，结构按模板来。"
-6. "请把这几轮修改意见沉淀到文档里，删除所有说明性、过程性文字。"
-7. "参考上一版验收材料，重新写详细设计说明书，重点补页面结构和交互逻辑。"
-8. "把会议纪要和项目进展整理成正式汇报材料。"
-9. "将这些系统截图和功能清单合并成验收汇报 PPT 的文字稿。"
-10. "检查这份验收文档是否还有 AI 痕迹、占位内容、范围错误或格式问题。"
+1. "Use the attached reference materials and template to draft a formal project acceptance report."
+2. "把这些会议记录整理成一份正式的工作汇报材料。"
+3. "参考这个示例文档的结构和语气，帮我写一份运营方案。"
+4. "根据这些需求讨论记录，整理一份产品需求摘要，不要写成操作手册。"
+5. "把这份粗略说明改成正式的项目实施说明。"
+6. "请把这几轮修改意见全部吸收到文档里，删除解释性和过程性文字。"
+7. "按照这个 Word 模板的标题层级、编号和正文风格重写这份材料。"
+8. "检查这份报告是否有 unsupported claims、AI 痕迹、格式不一致和逻辑不清的问题。"
+9. "根据业务背景、数据表和访谈纪要，整理一份业务分析材料。"
+10. "把这些部门制度要点写成一份正式管理办法。"
 
-Prompt pattern for users:
+Prompt pattern:
 
 ```text
-Use $material-writing-skill to draft [document type] for [project name].
+Use $material-writing-skill to draft [document type] for [topic/project/business context].
 
 Reference materials:
 - [file/path/material 1]
 - [file/path/material 2]
 
-Required format:
-- [template/outline/heading rules]
+Required format or example:
+- [template/outline/style sample]
 
 Writing requirements:
-- [tone/scope/exclusions/terms]
+- [tone, audience, scope, exclusions, terminology]
 
 Output:
-- [Markdown/Word/PPT/HTML]
+- [Markdown/Word/PPT/HTML/plain text]
 ```
 
-Prompt pattern for revisions:
+Revision prompt pattern:
 
 ```text
 Use $material-writing-skill to revise [file/document].
 
 Keep:
-- [accepted structure/style]
+- [accepted structure/style/content]
 
 Fix:
 - [feedback item 1]
 - [feedback item 2]
 
 Avoid:
-- [phrases or mistakes to remove]
+- [phrases, unsupported claims, structure mistakes, formatting issues]
 ```
